@@ -23,6 +23,13 @@ function checkLine(text: string): void {
   if (words > 25) {
     throw new Error(`the entry must be at most 25 words, got ${words}`);
   }
+  // The brief fixes the scene: the battery speaks from its last 3%.
+  if (!text.startsWith("Three percent")) {
+    throw new Error("the battery must speak from its last three percent");
+  }
+  if (text !== text.trim() || text.includes("  ")) {
+    throw new Error("the entry must have no stray spacing");
+  }
 }
 
 function main(): void {
